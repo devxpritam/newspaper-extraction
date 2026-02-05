@@ -1,0 +1,17 @@
+[
+    {
+        "source_file": "Pritam_JavaDev2.0.pdf",
+        "page_number": 1,
+        "headline": "Swain",
+        "content": "Bengaluru, Karnataka (cid:211) +91-7205803939 pritamswain24@gmail.com linkedin.com/in/pritam-swain (cid:135) github.com/devxpritam PROFILE SUMMARY • Motivated and detail-oriented Java Developer with hands-on experience in Core Java, Spring Boot, RESTful APIs, and MySQL. Seeking an opportunity to apply my technical knowledge, contribute to real-world software projects, and grow as a developer in a dynamic and collaborative environment. EDUCATION Marshaghai (Degree) College, Marshaghai Aug 2020 – 2023 Bachelor of Science in statitics - CGPA - 8.15/10 Kendrapara, Odisha Siksha ’O’ Anusandhan University (ITER), Bhubaneswar, India Sep 2023 – jun 2025 Master of Computer Applications (MCA) - CGPA - 7.48/10 Bhubaneswar, Odisha TECHNICAL SKILLS Programming language :: Core Java, Advanced Java Server-End side:: Spring Boot, Spring Data JPA, Spring Boot MVC, JDBC, REST API, Microservices Front-End side :: Javascript, HTML, CSS Database: Postgresql, Mysql Tools/IDEs: Eclipse, IntelliJ, VS Code, Git, Apache Tomcat, Postman Repositories: Git, GitHub PROJECTS Complaint Management System for a University Jan 2025 • A web-based platform allowing students and staff to easily submit and categorize complaints for prompt resolution. • Implemented a real-time complaint tracking system with automated notifications to keep users updated on the status of their submissions. • Role-Based Access Management: Designed role-based access for administrators, staff, and students to ensure secure and efficient handling of complaints and resolutions. • Technology Stack Used: Java,SpringBoot,Microservices,RESTAPI,MySql,Html,Css,BootStrap,Script. Gym Application Jun 2025 • It is a Full Stack Web Application with a beautiful UI and allows all CRUD operations. • Key Features: Allowing users to manage memberships, book classes, and track workouts. Integrated secure payment systems, real-time class scheduling, and personalized workout tracking, providing a seamless experience across desktop and mobile devices. • Technology Stack Used: Html,Css,Boot-Strap,Jsp,Java,Java-Script,My-Sql KEY ACHIEVEMENTS • Successfully completed multiple mini-projects in Java and Spring Boot during MCA coursework. • Demonstrated strong problem-solving skills through continuous learning and self-driven coding practice. • Recognized for maintaining consistent performance and technical curiosity in software development. CERTIFICATIONS • Completed a Web Development Internship at Acmegrade, gaining practical experience in front-end and back-end development.",
+        "layout_metadata": {
+            "column": "detected",
+            "bbox": [
+                318.29894421999995,
+                13.750900000000001,
+                389.84690837,
+                38.53800000000001
+            ]
+        }
+    }
+]
