@@ -1,54 +1,128 @@
 # 📰 Newspaper Data Extraction Pipeline
 
-##  Objective
-This project is a **modular data extraction pipeline** I built to process newspaper PDF files and extract structured information such as headlines, article content, and layout metadata. It supports both **text-based PDFs** and **scanned image PDFs** using OCR when necessary.
+## Objective
+
+This project is a **modular newspaper data extraction pipeline** developed to process newspaper PDF files and extract structured information such as headlines, article content, and layout metadata. The pipeline supports both **text-based PDFs** and **scanned image-based PDFs** using OCR when required.
 
 ---
 
-##  Pipeline Architecture
-The pipeline is organized into independent modules for clarity and reusability:
+## Pipeline Architecture
 
-1. **Extractor** – Uses pdfplumber to extract text and layout information. If the text is missing, an **OCR fallback** with Tesseract is applied.  
-2. **Processor** – Detects individual articles using **layout and font-size heuristics**.  
-3. **Cleaner** – Removes unwanted characters, formatting noise, and other artifacts.  
-4. **Validator** – Ensures the extracted data is structured and consistent.  
-5. **Output** – Saves extracted articles into **JSON format** with relevant metadata.  
+The pipeline is divided into independent modules for better maintainability and scalability:
 
----
+1. **Extractor**
 
-##  OCR Handling
-Many newspaper PDFs are image-based and do not contain embedded text. To handle this:
+   * Uses `pdfplumber` to extract text and layout information from PDFs.
+   * Automatically switches to OCR when embedded text is not available.
 
-- **Tesseract OCR** is used as a fallback when text extraction fails.  
-- Extraction quality depends on **image resolution** and **scan clarity**.  
-- The pipeline continues processing even if some pages have poor quality.  
-- I tested the pipeline on multiple newspaper PDFs. Most files worked fine, but some provided PDFs had unusual layouts or low-quality scans, which required extra handling.
+2. **Processor**
 
----
+   * Identifies individual articles using layout structure and font-size heuristics.
+   * Handles multi-column newspaper layouts.
 
-##  Technologies Used
-- Python  
-- pdfplumber  
-- pytesseract  
-- pdf2image  
-- Pillow  
-- JSON  
+3. **Cleaner**
 
----
+   * Removes unwanted symbols, extra spaces, and formatting noise.
+   * Normalizes extracted text for consistency.
 
-##  Challenges Faced
-- **Multi-column layouts** made it difficult to identify article boundaries.  
-- Handling **scanned images** required integrating OCR with fallback logic.  
-- Some PDFs did not extract properly due to unusual formatting, even though the pipeline works on other files.  
-- Maintaining robustness and accuracy across different newspaper formats required careful handling.
+4. **Validator**
+
+   * Ensures extracted articles contain required fields.
+   * Filters incomplete or noisy outputs.
+
+5. **Output**
+
+   * Saves extracted articles in structured **JSON format**.
 
 ---
 
-##  Output
-The pipeline produces structured **JSON output** containing:
+## OCR Handling
 
-- Source file name  
-- Page number  
-- Headline  
-- Article content  
-- Layout metadata (e.g., font size, position, column information)  
+Many real-world newspaper PDFs are scanned images and do not contain selectable text. To address this:
+
+* The pipeline automatically detects missing text.
+* **Tesseract OCR** is used as a fallback.
+* OCR is applied page-by-page when required.
+* Even if OCR is triggered (shown in terminal as *"No text found, using OCR"*), valid JSON output is still generated when text is successfully recognized.
+
+Extraction quality depends on scan clarity and resolution of the input newspaper.
+
+---
+
+## Technologies Used
+
+* Python
+* pdfplumber
+* pytesseract
+* pdf2image
+* Pillow
+* JSON
+
+---
+
+## Project Structure
+
+```
+project/
+│
+├── data/
+│   ├── input/        # Input newspaper PDFs
+│   └── output/       # Generated JSON files
+│
+├── src/
+│   ├── extractor.py
+│   ├── processor.py
+│   ├── cleaner.py
+│   └── validator.py
+│
+└── main.py
+```
+
+---
+
+## How to Run
+
+1. Place newspaper PDFs inside:
+
+```
+data/input/
+```
+
+2. Run the pipeline:
+
+```
+python main.py
+```
+
+3. Extracted results will be saved in:
+
+```
+data/output/
+```
+
+---
+
+## Output Format
+
+Each JSON file contains:
+
+* Source file name
+* Page number
+* Headline
+* Article content
+* Layout metadata (font size, position, column information)
+
+---
+
+## Challenges Faced
+
+* Detecting article boundaries in multi-column layouts.
+* Handling scanned newspapers with no embedded text.
+* Maintaining consistency across different newspaper formats.
+* Managing OCR variability depending on scan quality.
+
+---
+
+## Notes
+
+Some newspaper PDFs display the message **"No text found, using OCR"** during execution. This is expected behavior for scanned newspapers and does not indicate failure if JSON output is generated successfully.
